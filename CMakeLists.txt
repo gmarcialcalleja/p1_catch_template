@@ -31,7 +31,6 @@ add_executable(Main
 add_executable(Tests
         src/GatorAVL.h
         src/GatorAVL.cpp
-        src/main.cpp
         test/test.cpp 
         )
         

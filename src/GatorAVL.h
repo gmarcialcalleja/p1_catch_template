@@ -47,7 +47,7 @@ public:
 
     //Remove functions
     bool Remove(int ufid);
-    // bool RemoveInorder(int N);
+    bool RemoveInorder(int N);
     std::shared_ptr<Node> Remove(std::shared_ptr<Node> root, int ufid);
     std::shared_ptr<Node> FindInorderSuccessor(std::shared_ptr<Node> root);
     // std::shared_ptr<Node> AnotherRemoveInorderHelper(std::shared_ptr<Node> root, int N, int counter);

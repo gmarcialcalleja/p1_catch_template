@@ -21,7 +21,7 @@ void operatorHandler(const std::string& function, GatorAVL& tree) {
 	std::regex insertRegex("^insert\\s+\"([a-zA-Z\\s]+)\"\\s+(\\d{8})$");
 
 	std::regex removeRegex("^remove\\s+(\\d{8})$");
-	std::regex removeInorder("^removeInorder\\s+(\\d{8})$");
+	std::regex removeInorder("^removeInorder\\s+(\\d+)$");
 	std::regex searchNameRegex("^search\\s+\"([a-zA-Z\\s]+)\"$");
 	std::regex searchIDRegex("^search\\s+(\\d{8})$");
 
@@ -38,7 +38,11 @@ void operatorHandler(const std::string& function, GatorAVL& tree) {
 		bool success = tree.Remove(std::stoi(id_argument));
 		std::cout << (success ? "successful" : "unsuccessful") << std::endl;
 	}
-	else if (std::regex_match(function, removeInorder)) { }
+	else if (std::regex_match(function, removeInorder)) {
+        std::string id_argument = function.substr(function.find(" ")+1);
+        bool success = tree.RemoveInorder(std::stoi(id_argument));
+        std::cout << (success ? "successful" : "unsuccessful") << std::endl;
+    }
 	else if (std::regex_match(function, searchIDRegex)) { 
 		std::string id_argument = function.substr(function.find(" ")+1);
 		auto id = tree.SearchID(std::stoi(id_argument));
@@ -66,9 +70,11 @@ void operatorHandler(const std::string& function, GatorAVL& tree) {
 		auto vector = tree.TraversePostorder();
 		printTraversalFunction(vector);
 	}
-	else if (function == "printLevelCount") { }
+	else if (function == "printLevelCount") {
+		std::cout << tree.Height() << std::endl;
+	 }
 	else {
-		std::cout << "unsuccessful Capture"  << std::endl;
+		std::cout << "unsuccessful Capture " << function  << std::endl;
 	}
 }
 

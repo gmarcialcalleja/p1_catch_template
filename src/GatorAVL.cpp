@@ -59,6 +59,15 @@ bool GatorAVL::Remove(int ufid) {
     return temp > numNodes;
 }
 
+bool GatorAVL::RemoveInorder(int N) {// 1 very inefficent implementation that we'll fix later
+    if (N >= numNodes) return false;
+    int temp = numNodes;
+    std::vector<std::shared_ptr<Node>> inorder_vector = TraverseInorder();
+    std::shared_ptr<Node> inorder_root = inorder_vector[N];
+    root = Remove(root,inorder_root->ufid);
+    return temp > numNodes;
+}
+
 std::shared_ptr<Node> GatorAVL::Remove(std::shared_ptr<Node> root, int ufid) {
     if(root == nullptr) { 
         return nullptr;
@@ -68,6 +77,7 @@ std::shared_ptr<Node> GatorAVL::Remove(std::shared_ptr<Node> root, int ufid) {
     } else if (root->ufid < ufid) { // id is to the right
         root->right = Remove(root->right, ufid);
     } else {
+        //remove the node Logic
        if(root->left == nullptr && root->right == nullptr) { // leaf node
             numNodes--;
             return nullptr;
